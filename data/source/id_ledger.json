@@ -13007,7 +13007,10 @@
     "101350": {
       "HorseId": "r101350",
       "SerialNumber": "02562",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "9314532237"
+      ]
     },
     "1073": {
       "HorseId": "r1073",
@@ -13204,52 +13207,82 @@
     "101365": {
       "HorseId": "r101365",
       "SerialNumber": "02587",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "3314532297"
+      ]
     },
     "101366": {
       "HorseId": "r101366",
       "SerialNumber": "02588",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "3452721973"
+      ]
     },
     "101367": {
       "HorseId": "r101367",
       "SerialNumber": "02589",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "1924725353"
+      ]
     },
     "101368": {
       "HorseId": "r101368",
       "SerialNumber": "02590",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "2732149523"
+      ]
     },
     "101369": {
       "HorseId": "r101369",
       "SerialNumber": "02591",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "7835243129"
+      ]
     },
     "101370": {
       "HorseId": "r101370",
       "SerialNumber": "02592",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "4217349523"
+      ]
     },
     "101371": {
       "HorseId": "r101371",
       "SerialNumber": "02593",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "5744423312"
+      ]
     },
     "101372": {
       "HorseId": "r101372",
       "SerialNumber": "02594",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "2234175364"
+      ]
     },
     "101373": {
       "HorseId": "r101373",
       "SerialNumber": "02595",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "3354124172"
+      ]
     },
     "101374": {
       "HorseId": "r101374",
       "SerialNumber": "02596",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "0271534423"
+      ]
     }
   },
   "broodmares": {
