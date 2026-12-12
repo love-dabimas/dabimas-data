@@ -13283,6 +13283,61 @@
       "legacy_ids": [
         "0271534423"
       ]
+    },
+    "1081": {
+      "HorseId": "7182546734",
+      "SerialNumber": "02597",
+      "source": "official_link"
+    },
+    "1085": {
+      "HorseId": "8315437267",
+      "SerialNumber": "02598",
+      "source": "official_link"
+    },
+    "1082": {
+      "HorseId": "7875466231",
+      "SerialNumber": "02599",
+      "source": "official_link"
+    },
+    "101376": {
+      "HorseId": "2732144573",
+      "SerialNumber": "02600",
+      "source": "official_link"
+    },
+    "1083": {
+      "HorseId": "7165243178",
+      "SerialNumber": "02601",
+      "source": "official_link"
+    },
+    "101375": {
+      "HorseId": "7412333245",
+      "SerialNumber": "02602",
+      "source": "official_link"
+    },
+    "1084": {
+      "HorseId": "3452071876",
+      "SerialNumber": "02603",
+      "source": "official_link"
+    },
+    "1086": {
+      "HorseId": "r1086",
+      "SerialNumber": "02604",
+      "source": "r2"
+    },
+    "101377": {
+      "HorseId": "r101377",
+      "SerialNumber": "02605",
+      "source": "r2"
+    },
+    "101378": {
+      "HorseId": "r101378",
+      "SerialNumber": "02606",
+      "source": "r2"
+    },
+    "101379": {
+      "HorseId": "r101379",
+      "SerialNumber": "02607",
+      "source": "r2"
     }
   },
   "broodmares": {
