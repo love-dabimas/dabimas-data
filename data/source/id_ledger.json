@@ -13322,7 +13322,10 @@
     "1086": {
       "HorseId": "r1086",
       "SerialNumber": "02604",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "2671438757"
+      ]
     },
     "101377": {
       "HorseId": "r101377",
@@ -13332,11 +13335,79 @@
     "101378": {
       "HorseId": "r101378",
       "SerialNumber": "02606",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "3123742254"
+      ]
     },
     "101379": {
       "HorseId": "r101379",
       "SerialNumber": "02607",
+      "source": "r2"
+    },
+    "1087": {
+      "HorseId": "r1087",
+      "SerialNumber": "02608",
+      "source": "r2"
+    },
+    "1088": {
+      "HorseId": "r1088",
+      "SerialNumber": "02609",
+      "source": "r2"
+    },
+    "1089": {
+      "HorseId": "r1089",
+      "SerialNumber": "02610",
+      "source": "r2"
+    },
+    "1090": {
+      "HorseId": "r1090",
+      "SerialNumber": "02611",
+      "source": "r2"
+    },
+    "1091": {
+      "HorseId": "r1091",
+      "SerialNumber": "02612",
+      "source": "r2"
+    },
+    "1092": {
+      "HorseId": "r1092",
+      "SerialNumber": "02613",
+      "source": "r2"
+    },
+    "101380": {
+      "HorseId": "r101380",
+      "SerialNumber": "02614",
+      "source": "r2"
+    },
+    "101381": {
+      "HorseId": "r101381",
+      "SerialNumber": "02615",
+      "source": "r2"
+    },
+    "101382": {
+      "HorseId": "r101382",
+      "SerialNumber": "02616",
+      "source": "r2"
+    },
+    "101383": {
+      "HorseId": "r101383",
+      "SerialNumber": "02617",
+      "source": "r2"
+    },
+    "101384": {
+      "HorseId": "r101384",
+      "SerialNumber": "02618",
+      "source": "r2"
+    },
+    "101385": {
+      "HorseId": "r101385",
+      "SerialNumber": "02619",
+      "source": "r2"
+    },
+    "101386": {
+      "HorseId": "r101386",
+      "SerialNumber": "02620",
       "source": "r2"
     }
   },
@@ -15886,6 +15957,11 @@
       "legacy_ids": [
         "6518631462"
       ]
+    },
+    "494": {
+      "HorseId": "rb494",
+      "SerialNumber": "02989",
+      "source": "r2"
     }
   }
 }
