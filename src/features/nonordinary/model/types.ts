@@ -28,9 +28,16 @@ export type NonordinaryWeatherValue =
   | "雨"
   | "雪";
 
+// 才能種別の選択肢。"specialized" は特化非凡（発揮条件が「その1」「その2」の2段ある非凡）。
+export type NonordinaryAbilityTypeValue = "normal" | "specialized";
+
 // 非凡検索モーダルでユーザーが選んだ条件をまとめたもの。
 // race_id が null の場合はレース指定なし（すべて）を意味する。
+// ability_types が空の場合は種別を問わない。
+// specialized_condition_only は特化非凡だけを、特化した条件（その1）だけで判定する。
 export interface NonordinarySearchInput {
+  ability_types: NonordinaryAbilityTypeValue[];
+  specialized_condition_only: boolean;
   race_id: string | null;
   tactics: NonordinaryTacticValue[];
   going: NonordinaryGoingValue[];
@@ -85,6 +92,7 @@ export interface AbilityRow {
   ability_name: string;
   kana: string | null;
   ability_type: string;
+  is_specialized?: boolean;
   description: string | null;
   url: string;
   source_url?: string;

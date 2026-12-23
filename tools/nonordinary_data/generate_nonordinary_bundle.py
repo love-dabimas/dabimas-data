@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup, Tag
 
 ABILITIES_URL = "https://dabimas.jp/kouryaku/abilities/"
 ABILITY_TYPES_NONORDINARY = {1, 2}
+ABILITY_TYPE_SPECIALIZED = 2
 DEFAULT_RAW_HTML_PATH = Path("data/nonordinary/raw/official_search/abilities.html")
 DEFAULT_OUTPUT_PATH = Path("json/nonordinary_abilities_bundle.json")
 
@@ -462,6 +463,10 @@ def build_bundle(html: str) -> dict[str, Any]:
                 "ability_name": ability_name,
                 "kana": kana,
                 "ability_type": "非凡な才能",
+                "is_specialized": any(
+                    condition.get("ability_type") == ABILITY_TYPE_SPECIALIZED
+                    for condition in official_conditions
+                ),
                 "description": "\n".join(description_lines),
                 "url": ability_url,
                 "source_url": ability_url,
@@ -583,7 +588,7 @@ def build_bundle(html: str) -> dict[str, Any]:
 
     return {
         "meta": {
-            "schema_version": "1.2.0",
+            "schema_version": "1.3.0",
             "generated_at": now_jst_iso(),
             "source": "dabimas.jp/kouryaku/abilities",
             "source_policy": "official_search_result_is_authoritative",

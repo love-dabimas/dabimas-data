@@ -4,6 +4,7 @@
 import type { HorseRecord } from "@/features/horses/model/types";
 import type {
   AbilityDetailRow,
+  AbilityRow,
   ConditionRuleRow,
   MatchedNonordinaryAbility,
   NonordinaryBundle,
@@ -274,6 +275,15 @@ const matchesDetail = (
   return true;
 };
 
+// 才能種別の条件にあうか調べる。「特化条件のみ」のときは特化非凡だけを対象にする。
+const matchesAbilityType = (ability: AbilityRow, input: NonordinarySearchInput) => {
+  const type = ability.is_specialized ? "specialized" : "normal";
+  if (input.specialized_condition_only) {
+    return type === "specialized";
+  }
+  return input.ability_types.length === 0 || input.ability_types.includes(type);
+};
+
 // 結果をよみがな（かな）順、同じかなの場合は才能名の順に並べる。
 const sortResults = (results: MatchedNonordinaryAbility[]) =>
   [...results].sort((left, right) => {
@@ -316,8 +326,16 @@ export const searchNonordinaryAbilities = (
   const results: MatchedNonordinaryAbility[] = [];
 
   for (const ability of bundle.abilities) {
+    if (!matchesAbilityType(ability, input)) {
+      continue;
+    }
+
     const details = detailsByAbility.get(ability.ability_id) ?? [];
-    const matchedDetails = details
+    // 公式データは、特化した条件を必ず1つ目に置いている。
+    const targetDetails = input.specialized_condition_only
+      ? details.filter((detail) => detail.detail_index === 1)
+      : details;
+    const matchedDetails = targetDetails
       .filter((detail) => matchesDetail(detail, input, context, rulesByDetail))
       .map((detail) => ({
         detail_id: detail.detail_id,

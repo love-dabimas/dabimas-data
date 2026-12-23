@@ -77,6 +77,7 @@ ABILITY_TYPES_NONORDINARY = {1, 2}
 `ability_type = 3` は天性側のデータとして出るため、このバンドルには含めない。
 
 出力JSON上の `ability_type` 表示は、アプリ側の扱いやすさを優先して `"非凡な才能"` に統一する。
+特化非凡（`ability_type = 2`）かどうかは `is_specialized` に持つ。特化非凡の1つ目の条件（`detail_index = 1`）が特化した条件で、「特化条件のみで検索」はここだけを見る。
 
 ---
 
@@ -100,7 +101,7 @@ ABILITY_TYPES_NONORDINARY = {1, 2}
 }
 ```
 
-`meta.schema_version` は現在 `1.2.0`。
+`meta.schema_version` は現在 `1.3.0`。
 
 ---
 
@@ -172,6 +173,7 @@ interface AbilityRow {
   ability_name: string;
   kana: string | null;
   ability_type: string;
+  is_specialized?: boolean;
   description: string | null;
   url: string;
   source_url?: string;

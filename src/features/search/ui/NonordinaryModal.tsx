@@ -1,5 +1,5 @@
 // このファイルは「非凡」ボタンを押したときに開くモーダル。
-// 騎乗指示・レース・馬場状態・天候を選んで「検索する」を押すと、
+// 才能種別・騎乗指示・レース・馬場状態・天候を選んで「検索する」を押すと、
 // 条件に合う非凡な才能を持つ種牡馬の ID を検索画面へ渡す。
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
@@ -27,6 +27,8 @@ interface ChoiceOption {
 }
 
 const DEFAULT_INPUT: NonordinarySearchInput = {
+  ability_types: [],
+  specialized_condition_only: false,
   race_id: null,
   tactics: [],
   going: [],
@@ -84,6 +86,15 @@ const getRaceDateOrder = (option: RaceFilterOption) => {
   return RACE_DATE_ORDER_BY_ID[option.race_id] ?? 1000 + option.sort_order;
 };
 
+const ABILITY_TYPE_OPTIONS = [
+  { value: "normal", label: "非凡な才能" },
+  { value: "specialized", label: "特化非凡" }
+] as const satisfies readonly ChoiceOption[];
+
+const SPECIALIZED_CONDITION_OPTIONS = [
+  { value: "only", label: "特化条件のみで検索" }
+] as const satisfies readonly ChoiceOption[];
+
 const TACTIC_OPTIONS = [
   { value: "none", label: "条件指定なし" },
   { value: "nige", label: "逃げ" },
@@ -109,6 +120,8 @@ const WEATHER_OPTIONS = [
 ] as const satisfies readonly ChoiceOption[];
 
 const createDraft = (value: NonordinarySearchInput): NonordinarySearchInput => ({
+  ability_types: [...value.ability_types],
+  specialized_condition_only: value.specialized_condition_only,
   race_id: value.race_id,
   tactics: [...value.tactics],
   going: [...value.going],
@@ -149,6 +162,13 @@ const buildNonordinarySearchSummary = (
   raceOptions: RaceFilterOption[]
 ) => {
   const items: string[] = [];
+
+  const abilityTypeLabel = formatSelectedChoiceLabels(ABILITY_TYPE_OPTIONS, input.ability_types);
+  if (input.specialized_condition_only) {
+    items.push("非凡種別: 特化非凡（特化条件のみ）");
+  } else if (abilityTypeLabel) {
+    items.push(`非凡種別: ${abilityTypeLabel}`);
+  }
 
   if (input.race_id) {
     const raceName =
@@ -482,6 +502,37 @@ export const NonordinaryModal = ({
         </div>
 
         <div className="modal-card__body filter-modal__body">
+          <section className="filter-modal__section">
+            <div className="filter-modal__section-header">
+              <h3>才能種別</h3>
+            </div>
+            <MultiChoiceGrid
+              options={ABILITY_TYPE_OPTIONS}
+              selectedValues={draft.ability_types}
+              onChange={(nextValues) =>
+                setDraft((current) => ({
+                  ...current,
+                  ability_types: nextValues as NonordinarySearchInput["ability_types"],
+                  // 特化非凡だけを選んでいる間しか「特化条件のみ」は成り立たない。
+                  specialized_condition_only:
+                    current.specialized_condition_only && nextValues.join() === "specialized"
+                }))
+              }
+            />
+            <MultiChoiceGrid
+              className="nonordinary-modal__specialized-only"
+              options={SPECIALIZED_CONDITION_OPTIONS}
+              selectedValues={draft.specialized_condition_only ? ["only"] : []}
+              onChange={(nextValues) =>
+                setDraft((current) => ({
+                  ...current,
+                  ability_types: nextValues.length > 0 ? ["specialized"] : current.ability_types,
+                  specialized_condition_only: nextValues.length > 0
+                }))
+              }
+            />
+          </section>
+
           <section className="filter-modal__section">
             <div className="filter-modal__section-header">
               <h3>騎乗指示</h3>
