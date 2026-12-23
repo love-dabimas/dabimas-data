@@ -44,6 +44,15 @@ def is_published(horse: dict, cutoff: datetime) -> bool:
     return timestamp <= cutoff
 
 
+def broodmare_dates_available(master: dict) -> bool:
+    """牝馬マスターが検証済みの公開開始日時を持つか。
+
+    schema v5 までのマスターは全頭に日時が無い。「制限なし」と区別がつかないので、
+    日時を持つマスターだけが付ける field map で見分ける。
+    """
+    return (master.get("display_start_at_field_map") or {}).get("status") == "verified"
+
+
 def load_r2(directory: Path) -> dict:
     payloads = {key: json.loads((directory / filename).read_text(encoding="utf-8"))
                 for key, filename in FILES.items()}
@@ -52,6 +61,7 @@ def load_r2(directory: Path) -> dict:
         raise DatasetVersionMismatch("R2 dataset_version mismatch or missing")
     data = {key: payload[key] for key, payload in payloads.items()}
     data["dataset_version"] = next(iter(versions))
+    data["broodmare_dates_available"] = broodmare_dates_available(payloads["broodmares"])
     validate_r2(data)
     return data
 
@@ -177,8 +187,18 @@ def convert_source(data: dict, ledger: dict, official: dict, metadata: dict,
         return {}
 
     for gender, kind, id_field in (("0", "stallions", "game_stallion_id"), ("1", "broodmares", "game_broodmare_id")):
-        names = {name for horse in data[kind] for name in horse_names(horse, nodes)}
-        for horse in sorted(data[kind], key=lambda h: int(ledger[kind][str(h[id_field])]["SerialNumber"])):
+        horses = data[kind]
+        if kind == "broodmares" and not data["broodmare_dates_available"]:
+            # 日時が無いと公開前の馬を見分けられないので、全書に載っている牝馬だけを出す。
+            # 台帳で全書と結び付いていない馬は、下で全書の行から補う。
+            horses = [horse for horse in horses if any(
+                (gender, str(horse_id)) in official_rows
+                for entry in [ledger[kind][str(horse[id_field])]]
+                for horse_id in [entry["HorseId"], *entry.get("legacy_ids", [])])]
+            LOG.warning("Broodmare start dates unavailable: %d of %d kept (official only)",
+                        len(horses), len(data[kind]))
+        names = {name for horse in horses for name in horse_names(horse, nodes)}
+        for horse in sorted(horses, key=lambda h: int(ledger[kind][str(h[id_field])]["SerialNumber"])):
             if not is_published(horse, cutoff):
                 continue
             identity = ledger[kind][str(horse[id_field])]

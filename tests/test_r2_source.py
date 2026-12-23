@@ -11,7 +11,7 @@ from tools.horse_data.ability_links import build_links
 from tools.horse_data.id_ledger import update_ledger, official_horses
 from tools.horse_data.download_r2 import download_r2, fetch_r2_objects, is_transient
 from tools.horse_data.r2_source import (
-    FILES, check_population, convert_source, is_published,
+    FILES, broodmare_dates_available, check_population, convert_source, is_published,
     publication_cutoff, skill_card, validate_r2, known_ability_urls, DatasetVersionMismatch, load_r2,
 )
 
@@ -23,6 +23,7 @@ def data():
                        "name": "テスト", "rarity": 5, "talent_slot_count": 5,
                        "nonordinary_ability_id": "10", "sub_ability_id": "0", "display_start_at": None}],
         "broodmares": [],
+        "broodmare_dates_available": True,
         "pedigrees": [{"pedigree_id": "p", "canonical_name": "祖先", "father_pedigree_id": "p",
                        "mother_pedigree_id": "p", "child_sire_line": {"name": "ノーザンダンサー系"},
                        "parent_sire_line": {"name": "Nearctic"}}],
@@ -333,6 +334,34 @@ def test_future_broodmare_is_not_restored_from_official_source(data):
     ledger = update_ledger(empty_ledger(), data, source, {})
     records = g.build_records_from_source(*convert_source(data, ledger, source, {}, "2026-10-13"))
     assert records == []
+
+
+def test_undated_broodmare_master_publishes_only_official_mares(data):
+    data["stallions"] = []
+    data["broodmares"] = [broodmare("1", "全書にいる"), broodmare("2", "後から全書に載った"),
+                          broodmare("3", "公開前"), broodmare("4", "未照合")]
+    data["broodmare_dates_available"] = False
+    source = {"all": [], "horse_list": []}
+    for name, horse_id, serial in (("全書にいる", "1111111111", "00001"),
+                                   ("後から全書に載った", "2222222222", "00002")):
+        source["all"] += official(name=name, horse_id=horse_id, serial=serial)["all"]
+    for row in source["all"]:
+        row[g.COL_GENDER - 1] = "1"
+    ledger = update_ledger(empty_ledger(), data, {**source, "all": source["all"][:1]}, {})
+    ledger = update_ledger(ledger, data, source, {})
+    # 台帳で結び付いていなくても、全書にいる馬は消えない。
+    unlinked = official(name="未照合", horse_id="4444444444", serial="00009")["all"][0]
+    unlinked[g.COL_GENDER - 1] = "1"
+    source["all"].append(unlinked)
+    records = g.build_records_from_source(*convert_source(data, ledger, source, {}, "2026-10-13"))
+    assert {record["card"]["name"]: record["HorseId"] for record in records} == {
+        "全書にいる": "1111111111", "後から全書に載った": "rb2", "未照合": "4444444444"}
+
+
+def test_broodmare_dates_require_verified_field_map():
+    assert broodmare_dates_available({"display_start_at_field_map": {"status": "verified"}})
+    assert not broodmare_dates_available({"schema_version": 5})
+    assert not broodmare_dates_available({"display_start_at_field_map": {"status": "unverified"}})
 
 
 def write_test_masters(directory: Path, data: dict, version: str) -> None:
