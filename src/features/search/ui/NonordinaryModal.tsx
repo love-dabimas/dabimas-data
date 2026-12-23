@@ -92,7 +92,7 @@ const ABILITY_TYPE_OPTIONS = [
 ] as const satisfies readonly ChoiceOption[];
 
 const SPECIALIZED_CONDITION_OPTIONS = [
-  { value: "only", label: "特化条件のみで検索" }
+  { value: "only", label: "「その1」の条件だけで探す" }
 ] as const satisfies readonly ChoiceOption[];
 
 const TACTIC_OPTIONS = [
@@ -165,7 +165,7 @@ const buildNonordinarySearchSummary = (
 
   const abilityTypeLabel = formatSelectedChoiceLabels(ABILITY_TYPE_OPTIONS, input.ability_types);
   if (input.specialized_condition_only) {
-    items.push("非凡種別: 特化非凡（特化条件のみ）");
+    items.push("非凡種別: 特化非凡（その1だけ）");
   } else if (abilityTypeLabel) {
     items.push(`非凡種別: ${abilityTypeLabel}`);
   }
@@ -513,7 +513,7 @@ export const NonordinaryModal = ({
                 setDraft((current) => ({
                   ...current,
                   ability_types: nextValues as NonordinarySearchInput["ability_types"],
-                  // 特化非凡だけを選んでいる間しか「特化条件のみ」は成り立たない。
+                  // 特化非凡だけを選んでいる間しか「その1」だけの検索は成り立たない。
                   specialized_condition_only:
                     current.specialized_condition_only && nextValues.join() === "specialized"
                 }))

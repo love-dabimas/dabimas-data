@@ -275,7 +275,7 @@ const matchesDetail = (
   return true;
 };
 
-// 才能種別の条件にあうか調べる。「特化条件のみ」のときは特化非凡だけを対象にする。
+// 才能種別の条件にあうか調べる。「その1」だけの検索のときは特化非凡だけを対象にする。
 const matchesAbilityType = (ability: AbilityRow, input: NonordinarySearchInput) => {
   const type = ability.is_specialized ? "specialized" : "normal";
   if (input.specialized_condition_only) {
