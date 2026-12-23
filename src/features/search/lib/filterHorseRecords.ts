@@ -76,8 +76,16 @@ const RARE_RANK: Record<string, number> = {
   U: 1
 };
 
-export const sortHorseRecords = (records: HorseRecord[]) =>
-  [...records].sort((left, right) => {
+const nameCollator = new Intl.Collator("ja");
+
+// 因名（-翔獅- など）と年号（1968・20XX など）を除いた馬名。同じ馬を隣どうしに並べるのに使う。
+const baseHorseName = (name: string) =>
+  name.replace(/-[^-]+-$/, "").replace(/(?:19|20)(?:\d{2}|XX)$/, "");
+
+// 自身の因子あり → レア度の高い順 → 馬名の五十音順 → 通し番号の大きい（新しい）順。
+export const sortHorseRecords = (records: HorseRecord[]) => {
+  const baseNames = new Map(records.map((horse) => [horse, baseHorseName(horse.card.name)]));
+  return [...records].sort((left, right) => {
     const factorDiff = Number(right.FactorFlg) - Number(left.FactorFlg);
     if (factorDiff !== 0) {
       return factorDiff;
@@ -89,8 +97,14 @@ export const sortHorseRecords = (records: HorseRecord[]) =>
       return rareDiff;
     }
 
-    return parseInt(left.SerialNumber, 10) - parseInt(right.SerialNumber, 10);
+    const nameDiff = nameCollator.compare(baseNames.get(left)!, baseNames.get(right)!);
+    if (nameDiff !== 0) {
+      return nameDiff;
+    }
+
+    return parseInt(right.SerialNumber, 10) - parseInt(left.SerialNumber, 10);
   });
+};
 
 const setBit = (mask: Uint32Array, index: number) => {
   mask[index >> 5] |= 1 << (index & 31);
