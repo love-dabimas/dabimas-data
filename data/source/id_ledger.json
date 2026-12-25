@@ -13330,7 +13330,10 @@
     "101377": {
       "HorseId": "r101377",
       "SerialNumber": "02605",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "4427535213"
+      ]
     },
     "101378": {
       "HorseId": "r101378",
@@ -13343,7 +13346,10 @@
     "101379": {
       "HorseId": "r101379",
       "SerialNumber": "02607",
-      "source": "r2"
+      "source": "r2",
+      "legacy_ids": [
+        "8314532247"
+      ]
     },
     "1087": {
       "HorseId": "r1087",
@@ -13408,6 +13414,71 @@
     "101386": {
       "HorseId": "r101386",
       "SerialNumber": "02620",
+      "source": "r2"
+    },
+    "101387": {
+      "HorseId": "r101387",
+      "SerialNumber": "02621",
+      "source": "r2"
+    },
+    "101388": {
+      "HorseId": "r101388",
+      "SerialNumber": "02622",
+      "source": "r2"
+    },
+    "101389": {
+      "HorseId": "r101389",
+      "SerialNumber": "02623",
+      "source": "r2"
+    },
+    "101390": {
+      "HorseId": "r101390",
+      "SerialNumber": "02624",
+      "source": "r2"
+    },
+    "101391": {
+      "HorseId": "r101391",
+      "SerialNumber": "02625",
+      "source": "r2"
+    },
+    "101392": {
+      "HorseId": "r101392",
+      "SerialNumber": "02626",
+      "source": "r2"
+    },
+    "101393": {
+      "HorseId": "r101393",
+      "SerialNumber": "02627",
+      "source": "r2"
+    },
+    "101394": {
+      "HorseId": "r101394",
+      "SerialNumber": "02628",
+      "source": "r2"
+    },
+    "101395": {
+      "HorseId": "r101395",
+      "SerialNumber": "02629",
+      "source": "r2"
+    },
+    "101396": {
+      "HorseId": "r101396",
+      "SerialNumber": "02630",
+      "source": "r2"
+    },
+    "101397": {
+      "HorseId": "r101397",
+      "SerialNumber": "02631",
+      "source": "r2"
+    },
+    "101398": {
+      "HorseId": "r101398",
+      "SerialNumber": "02632",
+      "source": "r2"
+    },
+    "101399": {
+      "HorseId": "r101399",
+      "SerialNumber": "02633",
       "source": "r2"
     }
   },
